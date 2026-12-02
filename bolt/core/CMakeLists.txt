@@ -76,10 +76,5 @@ endif()
 if(${BOLT_ENABLE_CUDF})
   target_compile_definitions(bolt_core PRIVATE BOLT_HAS_CUDF=1)
   target_include_directories(bolt_core SYSTEM PRIVATE ${cudf_INCLUDE_DIRS})
-  target_link_libraries(
-    bolt_core
-    PRIVATE
-      bolt_cudf_exec
-      cudf::cudf
-  )
+  target_link_libraries(bolt_core PRIVATE cudf::cudf)
 endif()

@@ -31,7 +31,7 @@
 #include "bolt/vector/ConstantVector.h"
 #include "bolt/vector/arrow/Bridge.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 ::cudf::type_id fromBoltType(const bytedance::bolt::TypePtr& type) {
   switch (type->kind()) {
     case bytedance::bolt::TypeKind::BOOLEAN:
@@ -243,4 +243,4 @@ std::vector<::cudf::column_metadata> getMetadata(
               bytedance::bolt::RuntimeCounter::Unit::kNanos});
     }
 
-    } // namespace bolt::cudf::exec
+    } // namespace bytedance::bolt::cudf::exec

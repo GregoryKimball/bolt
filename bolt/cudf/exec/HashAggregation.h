@@ -28,7 +28,7 @@
 #include "bolt/cudf/exec/InterOp.h"
 #include "bolt/exec/Operator.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 
 struct AggregatorInputChannel {
   bytedance::bolt::column_index_t idx;
@@ -153,4 +153,4 @@ class HashAggregation : public bytedance::bolt::exec::Operator {
   InterOpStats interOpStats_;
 };
 
-} // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

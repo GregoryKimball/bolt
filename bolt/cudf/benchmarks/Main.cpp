@@ -36,7 +36,7 @@ DEFINE_string(
     "The type of operation to run (available: orderby, aggregation)");
 DEFINE_int32(bolt_benchmark_batch_size, 0, "Use batches for input data");
 
-namespace bolt::cudf::benchmark {
+namespace bytedance::bolt::cudf::benchmark {
 using CpuBenchmarkPtr = std::unique_ptr<BenchmarkBase<false>>;
 using GpuBenchmarkPtr = std::unique_ptr<BenchmarkBase<true>>;
 using BenchmarkPair = std::pair<CpuBenchmarkPtr, GpuBenchmarkPtr>;
@@ -80,7 +80,7 @@ void runAndReport(CpuBenchmarkPtr& cpu, GpuBenchmarkPtr& gpu) {
   fmt::print("\n--- GPU Stats ---\n");
   gpu->reportStats();
 }
-} // namespace bolt::cudf::benchmark
+} // namespace bytedance::bolt::cudf::benchmark
 
 int main(int argc, char** argv) {
   // Disabled unnecessary serialization of input in value operator

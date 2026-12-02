@@ -34,7 +34,7 @@
 #include "bolt/exec/Aggregate.h"
 #include "bolt/exec/AggregateInfo.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 
 Aggregator::Aggregator(
     rmm::cuda_stream_view stream,
@@ -626,4 +626,4 @@ bytedance::bolt::RowVectorPtr HashAggregation::getOutput() {
   return outputVector;
 }
 
-} // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

@@ -20,7 +20,7 @@
 #include "bolt/common/base/Exceptions.h"
 #include "bolt/cudf/tests/CudfResource.h"
 
-namespace bolt::cudf::test {
+namespace bytedance::bolt::cudf::test {
 
 // static
 CudfResource& CudfResource::getInstance() {
@@ -53,4 +53,4 @@ void CudfResource::finalize() {
   isInitialized_ = false;
 }
 
-} // namespace bolt::cudf::test
+} // namespace bytedance::bolt::cudf::test

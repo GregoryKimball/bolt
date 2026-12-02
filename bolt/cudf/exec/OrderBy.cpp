@@ -23,7 +23,7 @@
 #include "bolt/cudf/exec/InterOp.h"
 #include "bolt/cudf/exec/OrderBy.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 
 OrderBy::OrderBy(
     int32_t operatorId,
@@ -125,4 +125,4 @@ bytedance::bolt::RowVectorPtr OrderBy::getOutput() {
   return output;
 }
 
-} // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

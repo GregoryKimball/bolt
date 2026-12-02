@@ -24,7 +24,7 @@
 #include "bolt/exec/Operator.h"
 #include "bolt/vector/ComplexVector.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 
 ::cudf::type_id fromBoltType(const bytedance::bolt::TypePtr& type);
 
@@ -61,4 +61,4 @@ void recordInterOpStats(
     bytedance::bolt::exec::Operator& op,
     const InterOpStats& interOpStats);
 
-} // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

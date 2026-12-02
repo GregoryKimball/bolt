@@ -32,7 +32,7 @@ constexpr const double nsToMs(const uint64_t ns) {
 }
 } // namespace
 
-namespace bolt::cudf::benchmark {
+namespace bytedance::bolt::cudf::benchmark {
 
 template <bool useGPU>
 class BenchmarkBase {
@@ -90,4 +90,4 @@ class BenchmarkBase {
   std::shared_ptr<std::vector<bytedance::bolt::RowVectorPtr>> input_;
 };
 
-} // namespace bolt::cudf::benchmark
+} // namespace bytedance::bolt::cudf::benchmark

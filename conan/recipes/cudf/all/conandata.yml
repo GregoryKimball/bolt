@@ -1,0 +1,4 @@
+sources:
+  "25.06":
+    url: "https://github.com/rapidsai/cudf/archive/refs/tags/v25.06.00.tar.gz"
+    sha256: "4fdcac02be1e0022643a1cd2afa9bae6091bb7d7525cdf0edb9d481bca737fa2"

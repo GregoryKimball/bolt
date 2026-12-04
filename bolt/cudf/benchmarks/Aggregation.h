@@ -26,7 +26,7 @@
 #include "bolt/parse/TypeResolver.h"
 #include "bolt/tpch/gen/TpchGen.h"
 
-namespace bolt::cudf::benchmark {
+namespace bytedance::bolt::cudf::benchmark {
 
 template <bool useGPU>
 class AggregationBenchmark : public BenchmarkBase<useGPU> {
@@ -73,4 +73,4 @@ class AggregationBenchmark : public BenchmarkBase<useGPU> {
   }
 };
 
-} // namespace bolt::cudf::benchmark
+} // namespace bytedance::bolt::cudf::benchmark

@@ -26,7 +26,7 @@
 
 #include "bolt/common/base/Exceptions.h"
 
-namespace bolt::cudf {
+namespace bytedance::bolt::cudf {
 
 class CudfEnable {
  public:
@@ -58,4 +58,4 @@ class CudfEnable {
   bool useCudf_ = false;
 };
 
-} // namespace bolt::cudf
+} // namespace bytedance::bolt::cudf

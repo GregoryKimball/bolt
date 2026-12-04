@@ -20,6 +20,7 @@ target_include_directories(bolt_cudf_exec PRIVATE ${cudf_INCLUDE_DIRS})
 target_link_libraries(
   bolt_cudf_exec
   PRIVATE
+    bolt_exec
     arrow::arrow
     cudf::cudf
 )

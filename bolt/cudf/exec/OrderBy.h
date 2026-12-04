@@ -23,7 +23,7 @@
 #include "bolt/exec/Operator.h"
 #include "bolt/vector/ComplexVector.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 
 class OrderBy : public bytedance::bolt::exec::Operator {
  public:
@@ -65,4 +65,4 @@ class OrderBy : public bytedance::bolt::exec::Operator {
   InterOpStats interOpStats_;
 };
 
-} // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

@@ -20,7 +20,7 @@
 
 #include <rmm/mr/device/cuda_async_memory_resource.hpp>
 
-namespace bolt::cudf::test {
+namespace bytedance::bolt::cudf::test {
 class CudfResource {
  public:
   static CudfResource& getInstance();
@@ -42,6 +42,6 @@ class CudfResource {
   bool isInitialized_;
   std::shared_ptr<rmm::mr::device_memory_resource> mr_;
 };
-} // namespace bolt::cudf::test
+} // namespace bytedance::bolt::cudf::test
 
 #endif

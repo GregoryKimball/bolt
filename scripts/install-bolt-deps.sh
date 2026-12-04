@@ -83,6 +83,13 @@ configure_conan_remote() {
   conan remote remove "$remote_name" > /dev/null 2>&1 || true
   conan remote add --index 0 --type local-recipes-index \
     "$remote_name" "$CCI_HOME" > /dev/null
+
+  # Recipes kept in this repository, such as cudf, take precedence over the index.
+  local local_remote_name="bolt-local"
+  echo "⚙️  Configuring remote '${local_remote_name}'..."
+  conan remote remove "$local_remote_name" > /dev/null 2>&1 || true
+  conan remote add --index 0 --type local-recipes-index \
+    "$local_remote_name" "${BOLT_ROOT}/conan" > /dev/null
 }
 
 main() {

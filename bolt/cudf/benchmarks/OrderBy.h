@@ -18,7 +18,7 @@
 
 #include "BenchmarkBase.h"
 
-namespace bolt::cudf::benchmark {
+namespace bytedance::bolt::cudf::benchmark {
 
 template <bool useGPU>
 class OrderByBenchmark : public BenchmarkBase<useGPU> {
@@ -33,4 +33,4 @@ class OrderByBenchmark : public BenchmarkBase<useGPU> {
   }
 };
 
-} // namespace bolt::cudf::benchmark
+} // namespace bytedance::bolt::cudf::benchmark

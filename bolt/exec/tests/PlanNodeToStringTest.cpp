@@ -512,7 +512,7 @@ TEST_F(PlanNodeToStringTest, orderBy) {
              .orderBy({"c1 ASC NULLS FIRST", "c0 DESC NULLS LAST"}, false, true)
              .planNode();
 
-  ASSERT_EQ("-- OrderBy\n", plan->toString(false, false, true));
+  ASSERT_EQ("-- OrderBy[1]\n", plan->toString(false, false, true));
   ASSERT_EQ(
       "-- OrderBy[1][c1 ASC NULLS FIRST, c0 DESC NULLS LAST USE_CUDF] -> c0:SMALLINT, c1:INTEGER, c2:BIGINT\n",
       plan->toString(true, false, true));

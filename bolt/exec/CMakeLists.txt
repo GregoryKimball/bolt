@@ -175,13 +175,14 @@ if(${BOLT_BUILD_PYTHON_PACKAGE})
 endif()
 
 if(${BOLT_ENABLE_CUDF})
-  target_compile_definitions(bolt_exec PRIVATE BOLT_HAS_CUDF=1)
-  target_include_directories(bolt_exec SYSTEM PRIVATE ${cudf_INCLUDE_DIRS})
-  target_link_libraries(
+  target_compile_definitions(
     bolt_exec
-    bolt_cudf_exec
-    cudf::cudf
+    PRIVATE
+      BOLT_HAS_CUDF=1
+      LIBCUDACXX_ENABLE_EXPERIMENTAL_MEMORY_RESOURCE
   )
+  target_include_directories(bolt_exec SYSTEM PRIVATE ${cudf_INCLUDE_DIRS})
+  target_link_libraries(bolt_exec cudf::cudf)
 endif()
 
 add_subdirectory(bm)

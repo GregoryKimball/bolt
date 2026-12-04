@@ -31,7 +31,7 @@
 #include "bolt/vector/ConstantVector.h"
 #include "bolt/vector/arrow/Bridge.h"
 
-namespace bolt::cudf::exec {
+namespace bytedance::bolt::cudf::exec {
 ::cudf::type_id fromBoltType(const bytedance::bolt::TypePtr& type) {
   switch (type->kind()) {
     case bytedance::bolt::TypeKind::BOOLEAN:
@@ -170,77 +170,79 @@ std::vector<::cudf::column_metadata> getMetadata(
 }
 
 } // namespace
+
+bytedance::bolt::RowVectorPtr toBoltRowVector(
     const ::cudf::table_view& cudfTable,
     bytedance::bolt::memory::MemoryPool* pool,
     rmm::cuda_stream_view stream,
     InterOpStats* stats) {
-      auto metadata = getMetadata(cudfTable.begin(), cudfTable.end());
+  auto metadata = getMetadata(cudfTable.begin(), cudfTable.end());
 
-      auto arrowDeviceArray = ::cudf::to_arrow_host(cudfTable, stream);
-      auto& arrowArray = arrowDeviceArray->array;
+  auto arrowDeviceArray = ::cudf::to_arrow_host(cudfTable, stream);
+  auto& arrowArray = arrowDeviceArray->array;
 
-      auto arrowSchema = ::cudf::to_arrow_schema(cudfTable, metadata);
-      auto boltTable = bytedance::bolt::importFromArrowAsOwner(
-          *arrowSchema, arrowArray, {}, pool);
-      auto castedPtr =
-          std::dynamic_pointer_cast<bytedance::bolt::RowVector>(boltTable);
-      BOLT_CHECK_NOT_NULL(castedPtr);
-      return castedPtr;
-    }
+  auto arrowSchema = ::cudf::to_arrow_schema(cudfTable, metadata);
+  auto boltTable = bytedance::bolt::importFromArrowAsOwner(
+      *arrowSchema, arrowArray, {}, pool);
+  auto castedPtr =
+      std::dynamic_pointer_cast<bytedance::bolt::RowVector>(boltTable);
+  BOLT_CHECK_NOT_NULL(castedPtr);
+  return castedPtr;
+}
 
-    namespace {
-    template <typename T>
-    std::unique_ptr<::cudf::scalar> toCudfScalarTyped(
-        const bytedance::bolt::BaseVector& boltVector,
-        rmm::cuda_stream_view stream,
-        InterOpStats* stats) {
-      using V = bytedance::bolt::ConstantVector<T>;
-      auto constantVector = boltVector.as<V>();
-      BOLT_CHECK_NOT_NULL(constantVector);
-      if (constantVector->isNullAt(0)) {
-        return ::cudf::make_numeric_scalar(
-            ::cudf::data_type(fromBoltType(boltVector.type())), stream);
-      }
-      return std::make_unique<::cudf::numeric_scalar<T>>(
-          constantVector->value(), true, stream);
-    }
-    } // namespace
+namespace {
+template <typename T>
+std::unique_ptr<::cudf::scalar> toCudfScalarTyped(
+    const bytedance::bolt::BaseVector& boltVector,
+    rmm::cuda_stream_view stream,
+    InterOpStats* stats) {
+  using V = bytedance::bolt::ConstantVector<T>;
+  auto constantVector = boltVector.as<V>();
+  BOLT_CHECK_NOT_NULL(constantVector);
+  if (constantVector->isNullAt(0)) {
+    return ::cudf::make_numeric_scalar(
+        ::cudf::data_type(fromBoltType(boltVector.type())), stream);
+  }
+  return std::make_unique<::cudf::numeric_scalar<T>>(
+      constantVector->value(), true, stream);
+}
+} // namespace
 
-    std::unique_ptr<::cudf::scalar> toCudfScalar(
-        const bytedance::bolt::BaseVector& boltVector,
-        bytedance::bolt::memory::MemoryPool* pool,
-        rmm::cuda_stream_view stream,
-        InterOpStats* stats) {
-      switch (boltVector.typeKind()) {
-        case bytedance::bolt::TypeKind::INTEGER:
-          return toCudfScalarTyped<int32_t>(boltVector, stream, stats);
-        case bytedance::bolt::TypeKind::BIGINT:
-          return toCudfScalarTyped<int64_t>(boltVector, stream, stats);
-        case bytedance::bolt::TypeKind::REAL:
-          return toCudfScalarTyped<float>(boltVector, stream, stats);
-        case bytedance::bolt::TypeKind::DOUBLE:
-          return toCudfScalarTyped<double>(boltVector, stream, stats);
-        default:
-          BOLT_UNSUPPORTED(
-              "Unsupported type for toCudfScalar: {}",
-              boltVector.type()->toString());
-      }
-    }
+std::unique_ptr<::cudf::scalar> toCudfScalar(
+    const bytedance::bolt::BaseVector& boltVector,
+    bytedance::bolt::memory::MemoryPool* pool,
+    rmm::cuda_stream_view stream,
+    InterOpStats* stats) {
+  switch (boltVector.typeKind()) {
+    case bytedance::bolt::TypeKind::INTEGER:
+      return toCudfScalarTyped<int32_t>(boltVector, stream, stats);
+    case bytedance::bolt::TypeKind::BIGINT:
+      return toCudfScalarTyped<int64_t>(boltVector, stream, stats);
+    case bytedance::bolt::TypeKind::REAL:
+      return toCudfScalarTyped<float>(boltVector, stream, stats);
+    case bytedance::bolt::TypeKind::DOUBLE:
+      return toCudfScalarTyped<double>(boltVector, stream, stats);
+    default:
+      BOLT_UNSUPPORTED(
+          "Unsupported type for toCudfScalar: {}",
+          boltVector.type()->toString());
+  }
+}
 
-    void recordInterOpStats(
-        bytedance::bolt::exec::Operator& op,
-        const InterOpStats& interOpStats) {
-      auto lockedStats = op.stats().wlock();
-      lockedStats->addRuntimeStat(
-          "exportToArrowArrayNanos",
-          bytedance::bolt::RuntimeCounter{
-              static_cast<int64_t>(interOpStats.exportToArrowArrayTimeNs),
-              bytedance::bolt::RuntimeCounter::Unit::kNanos});
-      lockedStats->addRuntimeStat(
-          "exportToArrowSchemaNanos",
-          bytedance::bolt::RuntimeCounter{
-              static_cast<int64_t>(interOpStats.exportToArrowSchemaTimeNs),
-              bytedance::bolt::RuntimeCounter::Unit::kNanos});
-    }
+void recordInterOpStats(
+    bytedance::bolt::exec::Operator& op,
+    const InterOpStats& interOpStats) {
+  auto lockedStats = op.stats().wlock();
+  lockedStats->addRuntimeStat(
+      "exportToArrowArrayNanos",
+      bytedance::bolt::RuntimeCounter{
+          static_cast<int64_t>(interOpStats.exportToArrowArrayTimeNs),
+          bytedance::bolt::RuntimeCounter::Unit::kNanos});
+  lockedStats->addRuntimeStat(
+      "exportToArrowSchemaNanos",
+      bytedance::bolt::RuntimeCounter{
+          static_cast<int64_t>(interOpStats.exportToArrowSchemaTimeNs),
+          bytedance::bolt::RuntimeCounter::Unit::kNanos});
+}
 
-    } // namespace bolt::cudf::exec
+} // namespace bytedance::bolt::cudf::exec

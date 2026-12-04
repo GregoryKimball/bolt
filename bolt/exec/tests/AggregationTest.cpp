@@ -218,7 +218,7 @@ class AggregationTest : public OperatorTestBase,
     registerSumNonPODAggregate("sumnonpod", 64);
 
 #if defined BOLT_HAS_CUDF && BOLT_HAS_CUDF == 1
-    if (GetParam().useGPU) {
+    if (usesGPU()) {
       bolt::cudf::test::CudfResource::getInstance().initialize();
     }
 #endif
@@ -226,10 +226,18 @@ class AggregationTest : public OperatorTestBase,
 
   void TearDown() override {
 #if defined BOLT_HAS_CUDF && BOLT_HAS_CUDF == 1
-    if (GetParam().useGPU) {
+    if (usesGPU()) {
       bolt::cudf::test::CudfResource::getInstance().finalize();
     }
 #endif
+  }
+
+  // GetParam() aborts in the TEST_F cases that share this fixture.
+  bool usesGPU() const {
+    return testing::UnitTest::GetInstance()
+               ->current_test_info()
+               ->value_param() != nullptr &&
+        GetParam().useGPU;
   }
 
   std::vector<RowVectorPtr>
